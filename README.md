@@ -1,22 +1,25 @@
 # Drop Rate Finder
 
-Project nay dung `find_item_drop_rates.py` de trace acquisition method va drop rate cua mot item Lost Ark tu local `EFTable_*.db`.
+`find_item_drop_rates.py` traces a Lost Ark item through local `EFTable_*.db` SQLite tables and prints its acquisition methods and drop rates.
 
-## File chinh
+## Files
 
 - `find_item_drop_rates.py`
 - `.env`
+- `.env.example`
 
-## Chay nhanh
+## Quick Start
 
 ```powershell
 cd D:/Mangot5/LOSTARK/EFGame/data2.lpk.files/EFGame_Extra/ClientData/TableData/drop-rate-finder
 C:/Users/ADMIN/.local/bin/python3.14.exe find_item_drop_rates.py
 ```
 
-Script doc `.env` trong cung thu muc.
+By default, the script reads `.env` from this folder. If you are setting up a fresh checkout, copy `.env.example` to `.env` and adjust `TABLE_DATA_DIR`.
 
-## Cau hinh `.env`
+## Environment Configuration
+
+Example `.env`:
 
 ```env
 URL=https://lostarkcodex.com/us/item/65200505
@@ -38,38 +41,46 @@ CONTENTS_REWARD_DISPLAY_DB=EFTable_ContentsRewardDisplay.db
 CONTENTS_REQUIREMENT_DB=EFTable_ContentsRequirement.db
 ```
 
-Chi can sua `URL` va `ITEM_ID` cho item can tim.
+Usually you only need to change `URL` and `ITEM_ID`.
 
-## Chay bang tham so
+## CLI Examples
+
+Run by item id:
 
 ```powershell
 C:/Users/ADMIN/.local/bin/python3.14.exe find_item_drop_rates.py --item-id 66150010
+```
+
+Run by LostArkCodex URL:
+
+```powershell
 C:/Users/ADMIN/.local/bin/python3.14.exe find_item_drop_rates.py --url https://lostarkcodex.com/us/item/66150010/
 ```
 
-Bo qua ItemUnion:
+Disable `ItemUnion` expansion:
 
 ```powershell
 C:/Users/ADMIN/.local/bin/python3.14.exe find_item_drop_rates.py --item-id 65200505 --no-union
 ```
 
-Dung file env khac:
+Use a different environment file:
 
 ```powershell
 $env:DROP_RATE_ENV="D:/path/to/other.env"
 C:/Users/ADMIN/.local/bin/python3.14.exe find_item_drop_rates.py
 ```
 
-## Ghi chu logic
+## Behavior Notes
 
-- Output hien tren console, uu tien bang `pandas` neu co.
-- `pandas` khong bat buoc; neu thieu script van chay.
-- Item generic relic engraving wrapper nhu `201292` co logic tinh generic pool.
-- Voi Cube, neu client table chi cho biet item nam trong engraving pool nhung khong expose ty le Legendary/Relic that, script hien `Unknown` thay vi doan sai.
+- Output is printed to the console.
+- `pandas` is optional. If installed, it is used for nicer table formatting.
+- Generic relic engraving wrapper items, such as `201292`, have special generic-pool handling.
+- For Cube engraving rewards, the client tables may list Legendary/Relic engraving entries without exposing the true internal roll split. In that case, the script prints `Unknown` instead of inventing a probability.
 
-## Cai pandas dung Python dang chay
+## Optional Pandas Install
+
+Install `pandas` into the same Python runtime used to run the script:
 
 ```powershell
 C:/Users/ADMIN/.local/bin/python3.14.exe -m pip install pandas
 ```
-

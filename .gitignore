@@ -1,0 +1,7 @@
+codex.md
+**/codex.md
+*.db
+*.xlsx
+hell_rewards.html
+.vscode/
+**/.env
